@@ -1,0 +1,198 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow: scroll;
+}
+
+.container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  position: relative;
+}
+
+/* 💌 Card */
+.card {
+  background: #fff0f5;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+  animation: fadeIn 0.8s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.mobile-card {
+  padding: 28px 22px;
+}
+
+/* 💖 Text */
+h1 {
+  color: #ff4d88;
+  font-size: 22px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+p {
+  color: #cc3366;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* 💕 Options */
+.options {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+button {
+  background: linear-gradient(135deg, #ff5fa2, #ff85b3);
+  border: none;
+  padding: 14px;
+  border-radius: 999px;
+  font-size: 16px;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:hover {
+  box-shadow: 0 10px 20px rgba(255, 105, 180, 0.4);
+}
+
+/* 💗 Floating Hearts */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hearts-bg span {
+  position: absolute;
+  bottom: -20px;
+  left: calc(100% * var(--i));
+  font-size: 22px;
+  opacity: 0.7;
+  animation: floatUp 10s linear infinite;
+}
+
+.hearts-bg span:nth-child(even) {
+  animation-duration: 12s;
+  font-size: 26px;
+}
+
+.hearts-bg span:nth-child(odd) {
+  animation-duration: 8s;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) translateX(30px);
+    opacity: 0;
+  }
+}
+
+/* 🎉 Confetti */
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.confetti span {
+  position: absolute;
+  top: -10px;
+  font-size: 22px;
+  animation: confettiFall 3s linear infinite;
+}
+
+.confetti span:nth-child(even) {
+  animation-duration: 2.5s;
+}
+
+.confetti span:nth-child(odd) {
+  animation-duration: 3.5s;
+}
+
+@keyframes confettiFall {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* 💘 Final Page */
+.final p {
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+.hearts {
+  font-size: 26px;
+  margin-top: 16px;
+}
+
+/* ✨ Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 📱 Extra small phones */
+@media (max-width: 360px) {
+  h1 {
+    font-size: 20px;
+  }
+  button {
+    font-size: 15px;
+  }
+}
+
+.prompt {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: #ffe4ec;
+  color: #ff0000;
+  border-radius: 16px;
+  font-size: 14px;
+  animation: fadeIn 0.4s ease;
+  font-weight: bolder;
+}
